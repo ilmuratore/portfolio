@@ -5,12 +5,12 @@ import { SkillsSection, AboutSection, ContactSection } from "./components/site/P
 export default function Home() {
   return (
     <SitePageFrame>
-        <HeroSection />
-        <FeaturedSection />
-        <ProcessSection />
-        <SkillsSection />
-        <AboutSection />
-        <ContactSection />
+      <HeroSection />
+      <FeaturedSection />
+      <ProcessSection />
+      <SkillsSection />
+      <AboutSection />
+      <ContactSection />
     </SitePageFrame>
   );
 }
