@@ -73,6 +73,11 @@ for (const route of routes) {
 const catalog = readFileSync(join(out, "projects/index.html"), "utf8");
 for (const project of caseStudies) {
   assert.ok(catalog.includes(`/portfolio/projects/${project.slug}/`), `Link al progetto non valido: ${project.slug}`);
+  if (project.cover) {
+    assert.ok(catalog.includes("/portfolio" + project.cover), "Copertina non collegata nel catalogo: " + project.slug);
+    const page = readFileSync(join(out, `projects/${project.slug}/index.html`), "utf8");
+    assert.ok(page.includes("/portfolio" + project.cover), "Copertina mancante nel case study: " + project.slug);
+  }
   if (!project.repositoryUrl) {
     const detail = readFileSync(join(out, `projects/${project.slug}/index.html`), "utf8");
     assert.ok(detail.includes("CODICE PRIVATO"), `Scheda privata priva di indicazione di riservatezza: ${project.slug}`);
