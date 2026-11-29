@@ -44,4 +44,4 @@ for (const name of ["next", "eslint-config-next"]) {
     process.exit(1);
   }
 }
-console.log("\\nVersioni minime e transitive verificate. Eseguire anche npm audit.");
+console.log("\nVersioni minime e transitive verificate. Eseguire anche npm audit.");
