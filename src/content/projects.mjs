@@ -67,7 +67,7 @@ export const projects = [
       context: "Un gestionale Java per organizzare anagrafiche dei dipendenti, ruoli e account. Il README lo presenta come sistema dimostrativo sviluppato con Spring Boot e un database relazionale.",
       challenge: "Organizzare le operazioni CRUD e la persistenza delle entità, distinguendo le informazioni dei dipendenti dagli account e dalle autorizzazioni applicative.",
       solution: "La documentazione elenca endpoint e funzionalità per dipendenti, ruoli e account; descrive l'uso di Spring Security e JWT. Sono inoltre documentati strumenti per la configurazione iniziale e la generazione di dati di esempio.",
-      architecture: "Il file Maven dichiara Java 21, Spring Boot 3.5, JPA, librerie Spring Security, JWT e OpenAPI. Il README documenta MariaDB per la persistenza e H2 in sviluppo, con Hibernate come livello ORM.",
+      architecture: "Il file Maven dichiara Java 21, Spring Boot 3.5, JPA, Spring Security, JWT e OpenAPI. La configurazione richiede variabili JDBC e imposta il dialetto MariaDB; i dettagli effettivi della connessione dipendono dall'ambiente.",
       results: "Il repository rende consultabili codice e documentazione delle funzionalità previste. Non vengono riportate misure di prestazione o risultati di produzione; la scheda si limita agli elementi descritti dai file pubblici."
     }
   },
@@ -115,8 +115,8 @@ export const projects = [
       context: "Le Cronache del Sigillo è un RPG testuale progettato per un percorso didattico C#. Il repository contiene il codice dell'applicazione, modelli orientati agli oggetti, servizi e dati JSON relativi a missioni, nemici, NPC, dialoghi, oggetti e abilità.",
       challenge: "Mantenere le regole di combattimento, il progresso della partita e i contenuti di gioco separati, per poter aggiungere missioni e personaggi modificando i cataloghi senza riscrivere i sistemi principali.",
       solution: "Il progetto organizza la logica in Core, Modelli, Sistemi e Servizi. Sono documentati combattimenti PvE e PvP, inventario, negozio, missioni e punti abilità. Un loader legge i contenuti da file JSON, mentre un validatore controlla riferimenti e identificativi.",
-      architecture: "L'applicazione C# utilizza modelli OOP, cataloghi esterni sotto Dati e servizi di salvataggio. I dati del mondo sono separati da quelli della partita: il progresso del giocatore viene salvato in JSON, con una scrittura temporanea prima della sostituzione del file. Il target del progetto va verificato nel file .csproj per l'ambiente di esecuzione.",
-      results: "Il repository pubblico include codice, cataloghi JSON e comandi di validazione dei contenuti. È un laboratorio di programmazione, non un videogioco commerciale. Il README indica verifiche statiche sui dati ma non una build .NET eseguita nel suo ambiente di preparazione."
+      architecture: "L'applicazione C# utilizza modelli OOP, cataloghi esterni sotto Dati e servizi di salvataggio. I dati del mondo sono separati da quelli della partita: il progresso del giocatore viene salvato in JSON, con una scrittura temporanea prima della sostituzione del file. Il file .csproj dichiara .NET 10 come target di esecuzione.",
+      results: "Il repository pubblico include codice, cataloghi JSON e comandi di validazione dei contenuti. È un laboratorio di programmazione, non un videogioco commerciale. Il repository documenta comandi per compilare, avviare e validare il catalogo; non si attribuiscono risultati di test non eseguiti in questa revisione."
     }
   },
   {
@@ -133,7 +133,7 @@ export const projects = [
     featured: false,
     status: "Progetto backend · Codice pubblico",
     repositoryUrl: "https://github.com/ilmuratore/backend-express",
-    documentationUrl: null,
+    documentationUrl: "https://github.com/ilmuratore/backend-express/blob/main/README.md",
     architectureNodes: ["Route REST", "Controller e servizi", "Modelli PostgreSQL"],
     sections: {
       context: "Il repository pubblico contiene un backend Node.js ed Express per gestire utenti, catalogo libri e prestiti. Offre endpoint distinti per le risorse del dominio, importazione massiva di libri e persistenza relazionale.",

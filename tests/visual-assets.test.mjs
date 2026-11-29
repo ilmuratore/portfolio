@@ -103,3 +103,23 @@ test("favicon e immagini social non necessitano di CDN o deployment", () => {
   assert.doesNotMatch(twitter, /export\s*\{[^}]*\bdynamic\b/);
   assert.doesNotMatch(og, /fetch\(|https:\/\//);
 });
+
+test("copertine dei progetti pubblici locali e senza dipendenze esterne", () => {
+  const paths = new Set();
+  for (const project of projects) {
+    assert.equal(project.cover, "/images/projects/" + project.slug + ".svg");
+    assert.ok(!paths.has(project.cover), "Copertina duplicata");
+    paths.add(project.cover);
+    const svg = read("../public" + project.cover);
+    assert.ok(svg.startsWith("<svg"), "Asset non SVG: " + project.slug);
+    assert.ok(svg.includes('viewBox="0 0 1200 780"'));
+    assert.ok(svg.includes("<title"));
+    assert.ok(svg.trimEnd().endsWith("</svg>"));
+    assert.ok(!svg.includes("<script"));
+    assert.ok(!svg.includes('href="http'), "Dipendenza remota nell'asset");
+  }
+  const visuals = read("../src/app/components/site/SoftwareVisuals.jsx");
+  assert.match(visuals, /NEXT_PUBLIC_BASE_PATH/);
+  assert.match(visuals, /unoptimized/);
+  assert.match(visuals, /ILLUSTRAZIONE CONCETTUALE/);
+});
