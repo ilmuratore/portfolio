@@ -66,7 +66,7 @@ export default async function ProjectDetailPage({ params }) {
                 </div>
                 <span className="private-case-visual-footer">Schema concettuale · Nessun dettaglio interno pubblicato</span>
               </div>
-            ) : <ProjectSoftwareVisual variant={project.preview} primaryTech={project.tags[0]} />}
+            ) : <ProjectSoftwareVisual cover={project.cover} title={project.title} primaryTech={project.tags[0]} />}
           </div>
           <div className="case-body">
             <aside className="case-aside">

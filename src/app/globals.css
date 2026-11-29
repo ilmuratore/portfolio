@@ -785,3 +785,17 @@ main:focus { outline:none; }
 .project-visual-api .mini-terminal { background:#233B3B; }
 .project-visual-rpg .mini-terminal-top,
 .project-visual-api .mini-terminal-top { font-size:10px; }
+
+/* Immagini editoriali locali per i case study pubblici. */
+.project-visual-cover { padding:0; isolation:isolate; background:#dfd0bd; }
+.project-visual-cover .project-cover-image { object-fit:cover; object-position:center; transition:transform 380ms ease; }
+.project-card-link:hover .project-cover-image { transform:scale(1.035); }
+.case-hero-visual > .project-visual-cover { width:100%; height:auto; min-height:300px; aspect-ratio:16 / 9; padding:0; }
+@media (max-width:600px) {
+  .case-hero-visual > .project-visual-cover { height:auto; min-height:0; aspect-ratio:4 / 3; padding:0; }
+  .project-visual-cover .project-visual-label { max-width:70%; line-height:1.3; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .project-visual-cover .project-cover-image { transition:none; }
+  .project-card-link:hover .project-cover-image { transform:none; }
+}

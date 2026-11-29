@@ -1,3 +1,4 @@
+import Image from "next/image";
 import TechIcon from "./TechIcon";
 import { projects, privateProjects } from "@/content/projects.mjs";
 import { skillAreas } from "@/content/profile.mjs";
@@ -34,89 +35,14 @@ export function HeroSoftwareVisual() {
   );
 }
 
-function DashboardPreview() {
-  return (
-    <div className="mini-dashboard">
-      <div className="mini-sidebar"><span className="mini-logo">P.</span><span className="mini-side-line" /><span className="mini-side-line shorter" /><span className="mini-side-line" /></div>
-      <div className="mini-body"><div className="mini-overline">OVERVIEW</div><div className="mini-heading">Analytics</div><div className="mini-stats"><span /><span /><span /></div><div className="mini-bars"><i style={{ height: "38%" }} /><i style={{ height: "67%" }} /><i style={{ height: "54%" }} /><i style={{ height: "80%" }} /><i style={{ height: "62%" }} /><i style={{ height: "89%" }} /><i style={{ height: "73%" }} /></div></div>
-    </div>
-  );
-}
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-function BoardPreview() {
+export function ProjectSoftwareVisual({ cover, title, primaryTech }) {
   return (
-    <div className="mini-board"><div className="mini-board-top"><span>Workspace</span><span>•••</span></div><div className="mini-board-heading">Project board</div><div className="mini-board-columns"><div><b>TO DO</b><span /><span className="wide" /><span /></div><div><b>IN PROGRESS</b><span className="wide" /><span /><span /></div><div><b>DONE</b><span /><span /></div></div></div>
-  );
-}
-
-function TerminalPreview() {
-  return (
-    <div className="mini-terminal"><div className="mini-terminal-top"><span className="window-dots"><i /><i /><i /></span><span>project / terminal</span></div><div className="mini-terminal-lines"><p><span>~ $</span> python</p><p className="terminal-muted">Python · FastAPI · SQLite</p><p><span>✓</span> Backend services</p><p className="terminal-muted">Local model integration_</p></div><div className="mini-terminal-accent" /></div>
-  );
-}
-
-function GamePreview() {
-  return (
-    <div className="mini-game" aria-hidden="true">
-      <div className="mini-game-heading"><span>VALDORIA / RPG 2D</span><span>UNITY · C#</span></div>
-      <div className="mini-game-world">
-        <span className="mini-game-path" />
-        <span className="mini-game-water" />
-        <span className="mini-game-tree mini-game-tree-one" />
-        <span className="mini-game-tree mini-game-tree-two" />
-        <span className="mini-game-tree mini-game-tree-three" />
-        <span className="mini-game-player" />
-        <span className="mini-game-npc" />
-      </div>
-      <div className="mini-game-hud">
-        <span>HP</span><span className="mini-game-health"><i /></span>
-        <span>LVL 01</span>
-      </div>
-    </div>
-  );
-}
-
-function RpgPreview() {
-  return (
-    <div className="mini-terminal">
-      <div className="mini-terminal-top"><span className="window-dots"><i /><i /><i /></span><span>LE CRONACHE DEL SIGILLO / C#</span></div>
-      <div className="mini-terminal-lines">
-        <p><span>›</span> AVVENTURA / RPG</p>
-        <p className="terminal-muted">Missioni · Personaggi · Inventario</p>
-        <p><span>✓</span> Combattimento a turni</p>
-        <p className="terminal-muted">Dati e salvataggi JSON_</p>
-      </div>
-      <div className="mini-terminal-accent" />
-    </div>
-  );
-}
-
-function ApiPreview() {
-  return (
-    <div className="mini-terminal">
-      <div className="mini-terminal-top"><span className="window-dots"><i /><i /><i /></span><span>EXPRESS / API BIBLIOTECA</span></div>
-      <div className="mini-terminal-lines">
-        <p><span>GET</span> /api/libri</p>
-        <p className="terminal-muted">POST /api/prestiti</p>
-        <p><span>✓</span> JWT · PostgreSQL</p>
-        <p className="terminal-muted">Routes → Services → Models</p>
-      </div>
-      <div className="mini-terminal-accent" />
-    </div>
-  );
-}
-
-export function ProjectSoftwareVisual({ variant, primaryTech }) {
-  return (
-    <div className={"project-visual project-visual-" + variant} role="img" aria-label="Rappresentazione grafica illustrativa di un progetto software">
-      {variant === "dashboard" && <DashboardPreview />}
-      {variant === "board" && <BoardPreview />}
-      {variant === "terminal" && <TerminalPreview />}
-      {variant === "game" && <GamePreview />}
-      {variant === "rpg" && <RpgPreview />}
-      {variant === "api" && <ApiPreview />}
-      <span className="project-visual-label" aria-hidden="true">ANTEPRIMA ILLUSTRATIVA</span>
-      {primaryTech && <span className="project-preview-tech" aria-hidden="true"><TechIcon label={primaryTech} size={24}/></span>}
+    <div className="project-visual project-visual-cover">
+      <Image src={basePath + cover} alt={`Illustrazione concettuale di ${title}, non screenshot dell'applicazione`} fill unoptimized sizes="(max-width: 620px) 100vw, (max-width: 1050px) 50vw, 40vw" className="project-cover-image" />
+      <span className="project-visual-label" aria-hidden="true">ILLUSTRAZIONE CONCETTUALE</span>
+      {primaryTech && <span className="project-preview-tech" aria-hidden="true"><TechIcon label={primaryTech} size={24} /></span>}
     </div>
   );
 }
