@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { caseStudies } from "../src/content/projects.mjs";
 import { siteConfig } from "../src/config/site.js";
+import { validateStaticLinks } from "./check-static-links.mjs";
 
 const base = "https://ilmuratore.github.io/portfolio";
 const out = "out";
@@ -98,4 +99,6 @@ for (const project of caseStudies) {
 for (const name of ["python", "openjdk", "react", "github", "postgresql", "sqlite", "fastapi"]) {
   assert.ok(existsSync(join(out, "icons", "tech", name + ".svg")), `Icona mancante: ${name}`);
 }
+const linkAudit = validateStaticLinks(out);
+console.log(`Link locali verificati: ${linkAudit.references} riferimenti in ${linkAudit.pages} file HTML (${linkAudit.anchors} ancore).`);
 console.log(`Release GitHub Pages verificata: ${pages.length} pagine e ${routes.length} URL indicizzabili.`);
