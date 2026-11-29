@@ -100,7 +100,7 @@ npm audit
 | --- | --- |
 | `npm run verify` | Test automatici, lint e build Next.js |
 | `npm run verify:static` | Export di anteprima non indicizzabile e verifica dei file |
-| `npm run verify:pages` | Export pubblico e verifica di pagine, link, SEO e immagini |
+| `npm run verify:pages` | Export pubblico; verifica automatica di asset, link interni, ancore, SEO e immagini social |
 | `npm run security:check` | Controllo delle versioni minime delle dipendenze |
 | `npm audit` | Segnalazioni di sicurezza delle dipendenze npm |
 
