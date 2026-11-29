@@ -142,7 +142,7 @@ export function ContactChannels({ variant = "default" }) {
   return (
     <div className={"contact-channels " + (variant === "wide" ? "contact-channels-wide" : "")}>
       {contactChannels.map((channel) => (
-        <a className="contact-channel" href={channel.href} key={channel.id} target="_blank" rel="noopener noreferrer">
+        <a className="contact-channel" href={channel.href} key={channel.id} target={channel.href.startsWith("https://") ? "_blank" : undefined} rel={channel.href.startsWith("https://") ? "noopener noreferrer" : undefined}>
           <span className="contact-channel-symbol">{channel.id === "github" ? <TechIcon label="GitHub" size={25} /> : <UiIcon name={channel.id === "email" ? "mail" : "linkedin"} size={25} />}</span>
           <span className="contact-channel-body"><strong>{channel.label}</strong><small>{channel.type}</small><span>{channel.short}</span></span>
           <span className="contact-channel-arrow" aria-hidden="true">↗</span>

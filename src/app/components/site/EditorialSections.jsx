@@ -33,7 +33,7 @@ export function FeaturedSection() {
           <div className="section-aside"><p>Quattro case study con repository pubblici: backend Java, Python, sistemi AI sperimentali e sviluppo di videogiochi con Unity.</p><span className="plain-meta">CASE STUDY / REPOSITORY PUBBLICI</span></div>
         </div>
         <div className="project-grid featured-project-grid">
-          {featuredProjects.map((project) => <ProjectCard key={project.id} project={project} compact />)}
+          {featuredProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
         </div>
         <div className="featured-footer">
           <p className="projects-disclaimer">Progetti reali; anteprime grafiche illustrative, non screenshot dei software.</p>

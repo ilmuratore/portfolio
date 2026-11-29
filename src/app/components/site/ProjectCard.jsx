@@ -2,9 +2,9 @@ import Link from "next/link";
 import ProjectCover from "./ProjectCover";
 import TechBadge from "./TechBadge";
 
-export default function ProjectCard({ project, compact = false }) {
+export default function ProjectCard({ project }) {
   return (
-    <article className={"project-card" + (compact ? " project-card-compact" : "")} aria-labelledby={project.id + "-title"}>
+    <article className="project-card" aria-labelledby={project.id + "-title"}>
       <Link href={`/projects/${project.slug}`} className="project-card-link" aria-label={`Leggi la scheda di ${project.title}`}>
         <ProjectCover project={project} />
         <div className="project-card-body">

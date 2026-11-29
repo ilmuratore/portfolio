@@ -418,7 +418,6 @@ section[id] { scroll-margin-top: 100px; }
 .profile-chapters { border-top:1px solid var(--color-border); }
 .profile-chapter { display:grid; grid-template-columns:120px 1fr; gap:35px; border-bottom:1px solid var(--color-border); padding:36px 0; scroll-margin-top:110px; }
 .profile-number { font-family:var(--font-display); font-size:34px; color:var(--color-accent); font-weight:600; line-height:1; }
-.profile-chapter h2 { margin:0 0 11px; font-family:var(--font-display); font-weight:600; letter-spacing:-.035em; font-size:30px; }
 .profile-chapter p { margin:0; max-width:780px; font-size:14px; line-height:1.85; color:var(--color-muted); }
 .profile-skills { padding-block:60px 80px; }
 .profile-skill-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid var(--color-border); border-radius:7px; overflow:hidden; background:var(--color-surface); }
@@ -464,7 +463,6 @@ section[id] { scroll-margin-top: 100px; }
   .profile-biography h2, .contact-copy h2 { font-size:clamp(3rem,10vw,4.2rem); }
   .profile-details { padding-block:84px 40px; }
   .profile-chapter { grid-template-columns:60px 1fr; gap:12px; padding-block:27px; }
-  .profile-chapter h2 { font-size:26px; }
   .profile-skills { padding-block:55px; }
   .profile-skill-list > div { padding:18px 15px; }
   .profile-skill-list strong { font-size:22px; }
