@@ -97,5 +97,5 @@ test("due progetti formativi e backend aggiunti con fonti verificabili", () => {
   assert.deepEqual(api.tags, ["Node.js", "Express", "PostgreSQL"]);
   assert.equal(api.preview, "api");
   assert.match(api.sections.solution, /JWT/);
-  assert.equal(api.documentationUrl, null);
+  assert.equal(api.documentationUrl, "https://github.com/ilmuratore/backend-express/blob/main/README.md");
 });
