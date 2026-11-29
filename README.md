@@ -67,6 +67,7 @@ src/
     └── icon-map.mjs         # Loghi delle tecnologie
 
 public/icons/tech/           # Icone SVG locali
+public/projects/             # Copertine SVG dei case study pubblici
 assets/                      # Grafica del README
 scripts/                     # Build, verifiche e pubblicazione
 tests/                       # Test automatici
@@ -139,7 +140,7 @@ Le schede pubbliche si basano sui rispettivi repository. **Valdoria** è un caso
 
 Il sito presenta inoltre due progetti indipendenti con pagine dedicate: **[Torven](https://ilmuratore.github.io/portfolio/projects/torven/)** (ricerca personale su un sistema operativo Rust) e **[Il Presidente](https://ilmuratore.github.io/portfolio/projects/il-presidente/)** (prototipo di simulazione in C# e Python). Le pagine raccontano obiettivi e architetture a livello generale: **i repository e il codice rimangono privati**.
 
-Le anteprime grafiche del portfolio sono **illustrazioni**, non screenshot delle applicazioni. I progetti formativi e sperimentali non sono presentati come prodotti commerciali completati.
+Le copertine dei progetti pubblici sono **illustrazioni vettoriali originali**, non screenshot delle applicazioni. I repository privati conservano i propri schemi concettuali. I progetti formativi e sperimentali non sono presentati come prodotti commerciali completati.
 
 ## Licenza e risorse
 

@@ -70,6 +70,26 @@ test("componenti condivisi mostrano loghi con etichette testuali", () => {
   assert.match(icon, /alt=""/);
 });
 
+
+test("ogni progetto pubblico ha una copertina SVG locale e senza dipendenze esterne", () => {
+  for (const project of projects) {
+    assert.match(project.cover, /^\/projects\/[a-z0-9-]+-cover\.svg$/);
+    const path = "../public" + project.cover;
+    const artwork = read(path);
+    assert.match(artwork, /^<svg\b/);
+    assert.match(artwork, /viewBox="0 0 1200 675"/);
+    assert.match(artwork, /<title\b/);
+    assert.match(artwork, /<desc\b/);
+    assert.doesNotMatch(artwork, /<script\b|<image\b|(?:https?:\/\/)/);
+  }
+  assert.ok(privateProjects.every((project) => !("cover" in project)));
+  const component = read("../src/app/components/site/ProjectCover.jsx");
+  assert.match(component, /NEXT_PUBLIC_BASE_PATH/);
+  assert.match(component, /unoptimized/);
+  assert.match(component, /project\.cover/);
+  assert.match(component, /TechIcon/);
+});
+
 test("favicon e immagini social non necessitano di CDN o deployment", () => {
   const favicon = read("../src/app/icon.svg");
   const og = read("../src/app/opengraph-image.jsx");

@@ -1,5 +1,3 @@
-import Image from "next/image";
-import TechIcon from "./TechIcon";
 import { projects, privateProjects } from "@/content/projects.mjs";
 import { skillAreas } from "@/content/profile.mjs";
 export function HeroSoftwareVisual() {
@@ -31,18 +29,6 @@ export function HeroSoftwareVisual() {
         <div className="dashboard-bottom"><span>Software / Engineering</span><span>Visualizzazione illustrativa</span></div>
       </div>
       <span className="hero-art-index" aria-hidden="true">01 — {String(projects.length).padStart(2, "0")}</span>
-    </div>
-  );
-}
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
-export function ProjectSoftwareVisual({ cover, title, primaryTech }) {
-  return (
-    <div className="project-visual project-visual-cover">
-      <Image src={basePath + cover} alt={`Illustrazione concettuale di ${title}, non screenshot dell'applicazione`} fill unoptimized sizes="(max-width: 620px) 100vw, (max-width: 1050px) 50vw, 40vw" className="project-cover-image" />
-      <span className="project-visual-label" aria-hidden="true">ILLUSTRAZIONE CONCETTUALE</span>
-      {primaryTech && <span className="project-preview-tech" aria-hidden="true"><TechIcon label={primaryTech} size={24} /></span>}
     </div>
   );
 }
