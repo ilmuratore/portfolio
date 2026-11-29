@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, rmSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
+import { parseRemoteSha } from "./git-refs.mjs";
 
 function exec(command, args, cwd, output = false) {
   const result = spawnSync(command, args, {
@@ -25,7 +26,7 @@ if (exec("git", ["status", "--porcelain"], root)) throw new Error("Working tree 
 const remote = exec("git", ["remote", "get-url", "origin"], root);
 if (!remote) throw new Error("Remote origin assente.");
 const localCommit = exec("git", ["rev-parse", "HEAD"], root);
-const upstreamCommit = exec("git", ["ls-remote", "origin", "refs/heads/main"], root).split(/\s+/)[0];
+const upstreamCommit = parseRemoteSha(exec("git", ["ls-remote", "origin", "refs/heads/main"], root));
 if (!upstreamCommit || localCommit !== upstreamCommit) {
   throw new Error("HEAD non coincide con origin/main: eseguire git fetch/pull e verificare i merge prima del deploy.");
 }
@@ -42,11 +43,11 @@ try {
   exec("git", ["add", "--all"], tmp);
   exec("git", ["-c", "user.name=Portfolio Publisher", "-c", "user.email=pages@users.noreply.github.com",
     "commit", "-m", "deploy(pages): publish verified static export"], tmp);
-  const mainBeforePush = exec("git", ["ls-remote", "origin", "refs/heads/main"], root).split(/\\s+/)[0];
+  const mainBeforePush = parseRemoteSha(exec("git", ["ls-remote", "origin", "refs/heads/main"], root));
   if (mainBeforePush !== localCommit) {
     throw new Error("origin/main è cambiato durante la build: pubblicazione annullata. Aggiornare main e ripetere i controlli.");
   }
-  const existing = exec("git", ["ls-remote", "--heads", "origin", "refs/heads/gh-pages"], root).split(/\s+/)[0];
+  const existing = parseRemoteSha(exec("git", ["ls-remote", "--heads", "origin", "refs/heads/gh-pages"], root));
   const push = ["push", "origin", "HEAD:refs/heads/gh-pages"];
   if (existing) push.push(`--force-with-lease=refs/heads/gh-pages:${existing}`);
   exec("git", push, tmp, true);
