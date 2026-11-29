@@ -2,12 +2,17 @@ import Link from "next/link";
 import SitePageFrame from "@/app/components/site/SitePageFrame";
 import { ContactChannels } from "@/app/components/site/ProfileSections";
 import { siteConfig } from "@/config/site";
+import { socialMetadata } from "@/config/seo.mjs";
+
+const pageTitle = `Contatti — ${siteConfig.name}`;
+const pageDescription = "Contatti di Simone Iengo, sviluppatore software junior: progetti Java/Python e percorso verso l’AI engineering.";
 
 export const metadata = {
-  title: `Contatti — ${siteConfig.name}`,
-  description: "Contatti di Simone Iengo, sviluppatore software junior: progetti Java/Python e percorso verso l’AI engineering.",
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: `${siteConfig.url}/contact/` },
-  robots: siteConfig.published ? { index: true, follow: true } : { index: false, follow: false }
+  robots: siteConfig.published ? { index: true, follow: true } : { index: false, follow: false },
+  ...socialMetadata({ title: pageTitle, description: pageDescription, path: "/contact/" })
 };
 
 export default function ContactPage() {
