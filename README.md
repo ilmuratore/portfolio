@@ -123,6 +123,8 @@ npm run deploy:pages
 
 Il comando compila il sito, verifica l'export, prepara le immagini social e pubblica **solo i file statici** sul branch `gh-pages`, usando `--force-with-lease` quando serve. La sorgente di GitHub Pages è configurata su **`gh-pages` / `(root)`**.
 
+Il deploy è puramente statico: gli header HTTP definiti in `next.config.js` si applicano soltanto alla modalità con server Next.js, **non** ai file serviti da GitHub Pages. Non si assumono quindi CSP o header personalizzati lato host. 
+
 Non è richiesto un dominio a pagamento; in caso di dominio personalizzato occorre aggiornare URL canonici, `basePath` e impostazioni DNS.
 
 ## Progetti presentati
