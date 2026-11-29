@@ -110,38 +110,7 @@ section[id] { scroll-margin-top: 100px; }
 .project-card { min-width: 0; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); overflow: hidden; transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease; }
 .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); border-color: #c4ab98; }
 .project-visual { position: relative; display: flex; align-items: end; aspect-ratio: 1.35; overflow: hidden; padding: 24px 21px 0; }
-.project-visual-dashboard { background: #ded2c5; }
-.project-visual-board { background: #c9d0bc; }
-.project-visual-terminal { background: #cdbba8; }
 .project-visual-label { position: absolute; top: 13px; left: 15px; padding: 6px 8px; border-radius: 3px; background: rgb(255 252 247 / 89%); font-size: 8px; font-weight: 700; letter-spacing: .12em; z-index: 1; }
-.mini-dashboard { width: 100%; height: 79%; display: flex; background: #fffdf8; border: 1px solid #d4c8bb; border-radius: 6px 6px 0 0; box-shadow: 0 9px 22px rgb(61 44 28 / 11%); overflow: hidden; }
-.mini-sidebar { display: flex; flex-direction: column; gap: 14px; width: 23%; padding: 15px 10px; background: #f1ece5; border-right: 1px solid #e1d8ce; }
-.mini-logo { font-size: 15px; color: var(--color-accent); font-weight: 800; margin-bottom: 7px; }
-.mini-side-line { display: block; width: 95%; height: 5px; border-radius: 3px; background: #cfc6bb; }
-.mini-side-line.shorter { width: 65%; }
-.mini-body { flex: 1; min-width: 0; padding: 15px 13px 0; }
-.mini-overline { font-size: 7px; color: #9d9185; letter-spacing: .15em; }
-.mini-heading { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
-.mini-stats { display: flex; gap: 7px; margin: 11px 0; }
-.mini-stats span { flex: 1; height: 31px; background: #f5eee6; border: 1px solid #e9ddd1; border-radius: 4px; }
-.mini-bars { display: flex; align-items: flex-end; justify-content: space-around; gap: 4px; height: 48%; border-bottom: 1px solid #dbcfc3; }
-.mini-bars i { width: 10%; max-width: 18px; border-radius: 2px 2px 0 0; background: #b57b5d; }
-.mini-bars i:nth-child(2n) { background: #95a082; }
-.mini-board { width: 100%; height: 79%; border: 1px solid #d0d4c8; border-radius: 6px 6px 0 0; background: #fdfdf8; padding: 12px; box-shadow: 0 9px 22px rgb(61 44 28 / 11%); }
-.mini-board-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; }
-.mini-board-heading { margin-top: 8px; font-family: var(--font-display); font-size: 18px; }
-.mini-board-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 14px; }
-.mini-board-columns > div { min-width: 0; padding: 7px 5px; border-radius: 4px; background: #f0f1eb; }
-.mini-board-columns b { display: block; margin-bottom: 10px; font-size: 7px; font-weight: 700; color: #60705b; white-space: nowrap; }
-.mini-board-columns span { display: block; width: 85%; height: 18px; margin-top: 6px; border: 1px solid #e2e3d9; background: #fffefa; border-radius: 3px; }
-.mini-board-columns .wide { width: 100%; }
-.mini-terminal { width: 100%; height: 79%; background: #302c27; color: #ebe4d8; border-radius: 6px 6px 0 0; box-shadow: 0 9px 22px rgb(61 44 28 / 11%); overflow: hidden; }
-.mini-terminal-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid #50473e; color: #ac9d8c; font-size: 10px; }
-.mini-terminal-lines { padding: 18px 14px; font-size: clamp(10px, 1vw, 13px); font-family: "SFMono-Regular", Consolas, monospace; }
-.mini-terminal-lines p { margin: 0 0 12px; }
-.mini-terminal-lines span { color: #c8aa79; }
-.mini-terminal-lines .terminal-muted { color: #afa496; }
-.mini-terminal-accent { width: 54px; height: 3px; margin-left: 14px; background: #b78b63; }
 .project-card-body { padding: 24px 22px 25px; }
 .project-kicker { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--color-accent-hover); font-size: 10px; letter-spacing: .09em; font-weight: 700; }
 .project-kicker > span:last-child { font-size: 19px; }
@@ -356,16 +325,6 @@ section[id] { scroll-margin-top: 100px; }
 .case-tags span { padding:8px 12px; border:1px solid var(--color-border); border-radius:4px; color:var(--color-muted); font-size:11px; letter-spacing:.01em; }
 .case-tags .case-status { background:#efe2d8; color:var(--color-accent-hover); font-weight:700; border-color:#dfc1b0; }
 .case-hero-visual { padding:24px; border:1px solid var(--color-border); border-radius:8px; background:#e9e1d6; }
-.case-hero-visual > .project-visual { width:100%; height:410px; aspect-ratio:auto; border-radius:6px; padding:46px clamp(24px,8vw,120px) 0; }
-.case-hero-visual .mini-dashboard, .case-hero-visual .mini-board, .case-hero-visual .mini-terminal { max-width:750px; height:85%; margin-inline:auto; }
-.case-hero-visual .mini-body { padding:22px 28px 0; }
-.case-hero-visual .mini-heading { font-size:32px; }
-.case-hero-visual .mini-board { padding:22px; }
-.case-hero-visual .mini-board-heading { font-size:30px; }
-.case-hero-visual .mini-board-columns { gap:16px; }
-.case-hero-visual .mini-board-columns > div { padding:17px; }
-.case-hero-visual .mini-board-columns span { height:38px; }
-.case-hero-visual .mini-terminal-lines { font-size:17px; line-height:1.75; padding:27px 32px; }
 .case-body { display:grid; grid-template-columns:minmax(0,270px) minmax(0,1fr); gap:clamp(40px,7vw,110px); padding-top:90px; }
 .case-aside { align-self:start; position:sticky; top:112px; }
 .case-aside .eyebrow { font-size:10px; }
@@ -399,7 +358,6 @@ section[id] { scroll-margin-top: 100px; }
   .case-aside nav { display:flex; flex-wrap:wrap; gap:14px; border:0; margin-top:10px; }
   .case-aside nav a { padding:10px 0; border-bottom:1px solid var(--color-border); }
   .case-aside-note { margin:12px 0 0; }
-  .case-hero-visual > .project-visual { height:350px; padding-inline:50px; }
 }
 @media (max-width: 600px) {
   .featured-footer { align-items:flex-start; }
@@ -415,16 +373,6 @@ section[id] { scroll-margin-top: 100px; }
   .case-header > p:not(.eyebrow) { font-size:15px; margin-top:18px; }
   .case-tags { gap:6px; }
   .case-hero-visual { padding:10px; }
-  .case-hero-visual > .project-visual { height:235px; padding:28px 14px 0; }
-  .case-hero-visual .mini-dashboard, .case-hero-visual .mini-board, .case-hero-visual .mini-terminal { height:86%; }
-  .case-hero-visual .mini-body { padding:10px 9px 0; }
-  .case-hero-visual .mini-heading { font-size:20px; }
-  .case-hero-visual .mini-board { padding:8px; }
-  .case-hero-visual .mini-board-heading { font-size:19px; }
-  .case-hero-visual .mini-board-columns { gap:5px; }
-  .case-hero-visual .mini-board-columns > div { padding:6px; }
-  .case-hero-visual .mini-board-columns span { height:19px; }
-  .case-hero-visual .mini-terminal-lines { font-size:10px; padding:15px 12px; }
   .case-body { padding-top:58px; }
   .case-chapter { padding-bottom:39px; margin-bottom:38px; }
   .case-chapter h2 { font-size:clamp(2.65rem,9vw,3.8rem); }
@@ -436,7 +384,6 @@ section[id] { scroll-margin-top: 100px; }
 }
 @media (max-width: 390px) {
   .catalog-hero .eyebrow { font-size:10px; }
-  .case-hero-visual > .project-visual { height:210px; }
   .architecture-diagram > div { min-width:75px; font-size:10px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -708,24 +655,6 @@ main:focus { outline:none; }
 
 }
 
-/* Anteprima grafica concettuale per il case study Unity/C#. */
-.project-visual-game { background:#C8D0B8; }
-.mini-game { display:flex; flex-direction:column; width:100%; height:90%; min-height:170px; max-width:750px; margin:0 auto; border:5px solid #4D5642; border-bottom:0; background:#879B6F; box-shadow:0 12px 22px rgb(34 48 30 / 19%); overflow:hidden; border-radius:6px 6px 0 0; }
-.mini-game-heading { display:flex; justify-content:space-between; align-items:center; padding:9px 14px; background:#343B31; color:#D9DCCB; font-size:9px; font-family:monospace; letter-spacing:.09em; }
-.mini-game-world { flex:1; min-height:95px; position:relative; overflow:hidden; background-color:#83976D; background-image:linear-gradient(90deg,rgba(45,77,49,.12) 1px,transparent 1px),linear-gradient(rgba(45,77,49,.12) 1px,transparent 1px),linear-gradient(155deg,#B0BB87,#829F73 68%,#6B8867); background-size:26px 26px,26px 26px,100% 100%; }
-.mini-game-path { position:absolute; left:0; top:39%; width:100%; height:30%; background:#BCA789; transform:rotate(-13deg) scale(1.6); opacity:.87; }
-.mini-game-water { position:absolute; right:-7%; top:7%; width:26%; height:56%; border-radius:44% 56% 51% 49%; background:repeating-linear-gradient(145deg,#729FAB 0 7px,#81ACB2 7px 12px); box-shadow:0 0 0 7px #718C69; }
-.mini-game-tree { position:absolute; display:block; width:37px; height:37px; border-radius:35% 45% 30% 40%; background:#4B6F4D; box-shadow:inset -7px -6px #395A3C,0 5px 0 #816D51; }
-.mini-game-tree-one { top:8%; left:13%; }
-.mini-game-tree-two { bottom:10%; left:9%; transform:scale(.78); }
-.mini-game-tree-three { bottom:14%; right:15%; transform:scale(1.15); }
-.mini-game-player { position:absolute; top:42%; left:47%; width:20px; height:24px; background:linear-gradient(to bottom,#D9C9AE 0 30%,#7B5947 30% 63%,#333F4B 63%); border:3px solid #3B3831; box-shadow:3px 4px 0 rgb(37 45 31 / 24%); }
-.mini-game-npc { position:absolute; top:23%; left:70%; width:17px; height:22px; background:linear-gradient(to bottom,#C1AF8F 0 30%,#B45D4A 30% 66%,#564C42 66%); border:3px solid #463E37; }
-.mini-game-hud { display:flex; align-items:center; gap:11px; padding:9px 14px; background:#343B31; color:#F0E7D8; font:700 11px monospace; }
-.mini-game-health { flex:1; max-width:130px; height:9px; border:1px solid #E3D5BC; border-radius:3px; overflow:hidden; }
-.mini-game-health i { display:block; width:78%; height:100%; background:#BE6A55; }
-.case-hero-visual .mini-game { height:92%; }
-
 /* Schede dei progetti a codice privato con navigazione interna. */
 .private-project-link {
   display:inline-flex; align-items:center; justify-content:space-between; gap:22px;
@@ -778,10 +707,13 @@ main:focus { outline:none; }
   .private-case-visual-main h2 { font-size:2.8rem; }
 }
 
-/* Anteprime illustrative distinte per console RPG e backend REST. */
-.project-visual-rpg { background:#D4C2AF; }
-.project-visual-api { background:#C5D1CC; }
-.project-visual-rpg .mini-terminal { background:#302A28; }
-.project-visual-api .mini-terminal { background:#233B3B; }
-.project-visual-rpg .mini-terminal-top,
-.project-visual-api .mini-terminal-top { font-size:10px; }
+
+/* Copertine editoriali originali; i file non rappresentano schermate del software. */
+.project-visual-cover { position:relative; display:block; padding:0; aspect-ratio:16 / 9; background:#E9DFD3; }
+.project-cover-image { display:block; width:100%; height:100%; object-fit:cover; }
+.case-hero-visual > .project-visual-cover { height:auto; aspect-ratio:16 / 9; padding:0; border-radius:6px; }
+.project-card .project-visual-cover { padding:0; }
+.project-visual-cover .project-visual-label { background:rgba(255,251,244,.96); }
+@media (max-width:600px) {
+  .case-hero-visual > .project-visual-cover { height:auto; padding:0; }
+}

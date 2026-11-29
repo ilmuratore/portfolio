@@ -32,13 +32,14 @@ test("sei case study pubblici con fonti, contenuti e slug unici", () => {
     assert.deepEqual(Object.keys(project.sections), chapterKeys);
     assert.ok(chapterKeys.every((key) => project.sections[key].length > 50));
     assert.equal(project.architectureNodes.length, 3);
+    assert.equal(project.cover, `/projects/${project.slug}-cover.svg`);
   }
   assert.equal(getCaseStudyBySlug("../../admin"), undefined);
 });
 
 test("Valdoria è un caso studio formativo C#/Unity documentato nel repository pubblico", () => {
   const game = getCaseStudyBySlug("valdoria");
-  assert.equal(game.preview, "game");
+  assert.equal(game.cover, "/projects/valdoria-cover.svg");
   assert.equal(game.categoryId, "game");
   assert.deepEqual(game.tags.slice(0, 2), ["C#", "Unity"]);
   assert.match(game.intro, /didattico/);
@@ -56,6 +57,7 @@ test("due progetti privati con pagine statiche senza link al codice", () => {
     assert.ok(project.highlights.length >= 3);
     assert.ok(!("repositoryUrl" in project));
     assert.ok(!("documentationUrl" in project));
+    assert.ok(!("cover" in project));
     assert.equal(getCaseStudyBySlug(project.slug), project);
     assert.deepEqual(Object.keys(project.sections), chapterKeys);
     assert.equal(project.architectureNodes.length, 3);
@@ -90,11 +92,11 @@ test("pagine case study statiche e indicizzazione dipendente dalla pubblicazione
 
 test("due progetti formativi e backend aggiunti con fonti verificabili", () => {
   const game = getCaseStudyBySlug("le-cronache-del-sigillo");
-  assert.equal(game.preview, "rpg");
+  assert.equal(game.cover, "/projects/le-cronache-del-sigillo-cover.svg");
   assert.match(game.sections.solution, /JSON/);
   const api = getCaseStudyBySlug("backend-express");
   assert.deepEqual(api.tags, ["Node.js", "Express", "PostgreSQL"]);
-  assert.equal(api.preview, "api");
+  assert.equal(api.cover, "/projects/backend-express-cover.svg");
   assert.match(api.sections.solution, /JWT/);
   assert.equal(api.documentationUrl, null);
 });

@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ProjectSoftwareVisual } from "./SoftwareVisuals";
+import ProjectCover from "./ProjectCover";
 import TechBadge from "./TechBadge";
 
 export default function ProjectCard({ project, compact = false }) {
   return (
     <article className={"project-card" + (compact ? " project-card-compact" : "")} aria-labelledby={project.id + "-title"}>
       <Link href={`/projects/${project.slug}`} className="project-card-link" aria-label={`Leggi la scheda di ${project.title}`}>
-        <ProjectSoftwareVisual variant={project.preview} primaryTech={project.tags[0]} />
+        <ProjectCover project={project} />
         <div className="project-card-body">
           <div className="project-kicker">
             <span>{project.index} / {project.category.toUpperCase()}</span>

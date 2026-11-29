@@ -3,7 +3,7 @@ import TechBadge from "@/app/components/site/TechBadge";
 import UiIcon from "@/app/components/site/UiIcon";
 import { notFound } from "next/navigation";
 import SitePageFrame from "@/app/components/site/SitePageFrame";
-import { ProjectSoftwareVisual } from "@/app/components/site/SoftwareVisuals";
+import ProjectCover from "@/app/components/site/ProjectCover";
 import { caseStudies, getCaseStudyBySlug, getAdjacentCaseStudies } from "@/content/projects.mjs";
 import { siteConfig } from "@/config/site";
 
@@ -66,7 +66,7 @@ export default async function ProjectDetailPage({ params }) {
                 </div>
                 <span className="private-case-visual-footer">Schema concettuale · Nessun dettaglio interno pubblicato</span>
               </div>
-            ) : <ProjectSoftwareVisual variant={project.preview} primaryTech={project.tags[0]} />}
+            ) : <ProjectCover project={project} />}
           </div>
           <div className="case-body">
             <aside className="case-aside">
