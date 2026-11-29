@@ -65,6 +65,8 @@ test("deploy manuale evita pubblicazioni da altri branch e force push ciechi", (
   assert.match(deploy, /status", "--porcelain"/);
   assert.match(deploy, /force-with-lease/);
   assert.match(deploy, /refs\/heads\/gh-pages/);
+  assert.match(deploy, /mainBeforePush !== localCommit/);
+  assert.match(deploy, /origin\/main è cambiato durante la build/);
   assert.doesNotMatch(deploy, /--force"/);
   const pkg = JSON.parse(source("../package.json"));
   assert.equal(pkg.scripts["deploy:pages"], "node scripts/deploy-pages.mjs");
@@ -72,6 +74,7 @@ test("deploy manuale evita pubblicazioni da altri branch e force push ciechi", (
 
 test("il controllo release verifica SEO, icone, preview social e file statici", () => {
   const check = source("../scripts/check-pages.mjs");
+  assert.match(check, /validateStaticLinks\(out\)/);
   for (const needle of [".nojekyll", "opengraph-image.png", "twitter-image.png", "sitemap.xml", "robots.txt", "noindex", "projects/"]) {
     assert.ok(check.includes(needle), "Manca un controllo: " + needle);
   }

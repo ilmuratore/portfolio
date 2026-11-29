@@ -22,23 +22,29 @@ test("Next export: immagini senza estensione diventano PNG con URL servibili da 
     writeFileSync(join(out, "opengraph-image"), png());
     writeFileSync(join(out, "twitter-image"), png());
     mkdirSync(join(out, "about"));
-    const html = '<html><head><meta property="og:image" content="' + base + '/opengraph-image?abc=123"><meta name="twitter:image" content="' + base + '/twitter-image?def=456"></head></html>';
+    const flight = '["$","meta",{"property":"og:image","content":"' + base + '/opengraph-image?791f1ff2ba4a8d3f"},{"name":"twitter:image","content":"' + base + '/twitter-image?791f1ff2ba4a8d3f"}]';
+    const html = '<html><head><meta property="og:image" content="' + base + '/opengraph-image?abc=123"><meta name="twitter:image" content="' + base + '/twitter-image?def=456"></head><body><script>' + JSON.stringify(flight) + '</script></body></html>';
     const about = '<html><head><meta content="/portfolio/opengraph-image" property="og:image"><meta content="/portfolio/twitter-image" name="twitter:image"></head></html>';
     writeFileSync(join(out, "index.html"), html);
+    writeFileSync(join(out, "index.txt"), flight);
     writeFileSync(join(out, "about", "index.html"), about);
+    writeFileSync(join(out, "about", "index.txt"), flight);
 
     prepareSocialAssets(out);
     assert.ok(existsSync(join(out, "opengraph-image.png")));
     assert.ok(existsSync(join(out, "twitter-image.png")));
     assert.deepEqual(readFileSync(join(out, "opengraph-image.png")), png());
-    for (const file of ["index.html", "about/index.html"]) {
+    for (const file of ["index.html", "about/index.html", "index.txt", "about/index.txt"]) {
       const rendered = readFileSync(join(out, file), "utf8");
       assert.ok(rendered.includes(base + "/opengraph-image.png"));
       assert.ok(rendered.includes(base + "/twitter-image.png"));
-      assert.doesNotMatch(rendered, /opengraph-image\?/);
+      assert.doesNotMatch(rendered, /opengraph-image\?|twitter-image\?/);
     }
+    assert.equal(existsSync(join(out, "opengraph-image")), false);
+    assert.equal(existsSync(join(out, "twitter-image")), false);
     prepareSocialAssets(out);
     assert.ok(readFileSync(join(out, "index.html"), "utf8").includes(base + "/twitter-image.png"));
+    assert.ok(readFileSync(join(out, "index.txt"), "utf8").includes(base + "/twitter-image.png"));
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

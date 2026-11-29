@@ -42,6 +42,10 @@ try {
   exec("git", ["add", "--all"], tmp);
   exec("git", ["-c", "user.name=Portfolio Publisher", "-c", "user.email=pages@users.noreply.github.com",
     "commit", "-m", "deploy(pages): publish verified static export"], tmp);
+  const mainBeforePush = exec("git", ["ls-remote", "origin", "refs/heads/main"], root).split(/\\s+/)[0];
+  if (mainBeforePush !== localCommit) {
+    throw new Error("origin/main è cambiato durante la build: pubblicazione annullata. Aggiornare main e ripetere i controlli.");
+  }
   const existing = exec("git", ["ls-remote", "--heads", "origin", "refs/heads/gh-pages"], root).split(/\s+/)[0];
   const push = ["push", "origin", "HEAD:refs/heads/gh-pages"];
   if (existing) push.push(`--force-with-lease=refs/heads/gh-pages:${existing}`);

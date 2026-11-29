@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const base = "https://ilmuratore.github.io/portfolio";
@@ -9,11 +9,11 @@ const social = [
   { meta: "twitter:image", route: "twitter-image" }
 ];
 
-function* htmlFiles(directory) {
+function* exportedTextFiles(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
-    if (entry.isDirectory()) yield* htmlFiles(path);
-    else if (entry.isFile() && entry.name.endsWith(".html")) yield path;
+    if (entry.isDirectory()) yield* exportedTextFiles(path);
+    else if (entry.isFile() && /\.(?:html|txt)$/.test(entry.name)) yield path;
   }
 }
 
@@ -40,6 +40,15 @@ function changeMeta(tag, seen) {
   return tag.replace(/\bcontent=(["'])([^"']+)\1/i, (_, quote) => "content=" + quote + base + "/" + item.route + ".png" + quote);
 }
 
+function normalizeSocialUrls(content) {
+  for (const item of social) {
+    const original = base + "/" + item.route;
+    const legacy = new RegExp(original.replaceAll(".", "\\.") + "(?:\\?[^\"'\\\\\\s<>]*)?(?=$|[\"'\\\\\\s<>])", "g");
+    content = content.replace(legacy, original + ".png");
+  }
+  return content;
+}
+
 export function prepareSocialAssets(out = "out") {
   for (const item of social) {
     const original = join(out, item.route);
@@ -53,11 +62,20 @@ export function prepareSocialAssets(out = "out") {
   }
 
   const seen = new Set();
-  for (const file of htmlFiles(out)) {
-    const html = readFileSync(file, "utf8");
-    const updated = html.replace(/<meta\b[^>]*>/gi, (tag) => changeMeta(tag, seen));
-    if (updated !== html) writeFileSync(file, updated, "utf8");
+  for (const file of exportedTextFiles(out)) {
+    const content = readFileSync(file, "utf8");
+    const withMeta = file.endsWith(".html")
+      ? content.replace(/<meta\b[^>]*>/gi, (tag) => changeMeta(tag, seen))
+      : content;
+    // Next.js include i metadata anche negli script HTML e nei file RSC .txt.
+    const updated = normalizeSocialUrls(withMeta);
+    if (updated !== content) writeFileSync(file, updated, "utf8");
   }
-  for (const item of social) assert.ok(seen.has(item.meta), "Metadata social assente nell'export: " + item.meta);
+  for (const item of social) {
+    assert.ok(seen.has(item.meta), "Metadata social assente nell'export: " + item.meta);
+    const original = join(out, item.route);
+    // Gli asset senza estensione sono superflui dopo la correzione di HTML e RSC.
+    if (existsSync(original)) unlinkSync(original);
+  }
   console.log("Immagini social verificate e URL PNG aggiornati per GitHub Pages.");
 }

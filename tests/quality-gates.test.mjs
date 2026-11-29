@@ -26,7 +26,8 @@ test("navigazione accessibile tramite menu e tastiera", () => {
   const frame = source("../src/app/components/site/SitePageFrame.jsx");
   assert.match(header, /aria-current/);
   assert.match(header, /aria-expanded/);
-  assert.match(home, /tabIndex=\{-1\}/);
+  assert.match(home, /<SitePageFrame>/);
+  assert.doesNotMatch(home, /<SiteHeader|<SiteFooter/);
   assert.match(frame, /tabIndex=\{-1\}/);
   assert.match(source("../src/app/globals.css"), /prefers-reduced-motion/);
 });

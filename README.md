@@ -48,7 +48,7 @@ Il sito presenta sei case study pubblici, due progetti personali a codice privat
 
 <img src="./assets/readme-architecture.svg" alt="Flusso architetturale: Next.js e contenuti locali, export statico HTML/CSS/JS, GitHub Pages" width="100%" />
 
-I contenuti sono versionati nel repository e le pagine progetto vengono generate da `generateStaticParams()`. L'export pubblico produce la cartella `out/`, completa di asset con `basePath` corretto, metadati SEO e immagini social PNG.
+I contenuti sono versionati nel repository e le pagine progetto vengono generate da `generateStaticParams()`. L'export pubblico produce la cartella `out/`, completa di asset con `basePath` corretto, metadati SEO e immagini social PNG. Il controllo della release verifica anche i link e le ancore locali. Gli URL delle immagini social vengono uniformati nell'HTML e nei payload RSC di Next.js; le copie senza estensione non vengono pubblicate.
 
 ```text
 src/
@@ -100,7 +100,7 @@ npm audit
 | --- | --- |
 | `npm run verify` | Test automatici, lint e build Next.js |
 | `npm run verify:static` | Export di anteprima non indicizzabile e verifica dei file |
-| `npm run verify:pages` | Export pubblico e verifica di pagine, link, SEO e immagini |
+| `npm run verify:pages` | Export pubblico; verifica automatica di asset, link interni, ancore, SEO e immagini social |
 | `npm run security:check` | Controllo delle versioni minime delle dipendenze |
 | `npm audit` | Segnalazioni di sicurezza delle dipendenze npm |
 

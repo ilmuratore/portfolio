@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { caseStudies } from "../src/content/projects.mjs";
 import { siteConfig } from "../src/config/site.js";
+import { validateStaticLinks } from "./check-static-links.mjs";
 
 const base = "https://ilmuratore.github.io/portfolio";
 const out = "out";
@@ -26,6 +27,17 @@ for (const image of ["opengraph-image.png", "twitter-image.png"]) {
   assert.ok(buffer.subarray(0, 8).equals(pngSignature), "Immagine social non PNG: " + image);
   assert.equal(buffer.readUInt32BE(16), 1200);
   assert.equal(buffer.readUInt32BE(20), 630);
+}
+for (const image of ["opengraph-image", "twitter-image"]) {
+  assert.ok(!existsSync(join(out, image)), "Asset social senza estensione rimasto nella release: " + image);
+}
+for (const file of ["index.html", "index.txt"]) {
+  assert.ok(existsSync(join(out, file)), "Payload Next mancante: " + file);
+  const content = readFileSync(join(out, file), "utf8");
+  for (const image of ["opengraph-image", "twitter-image"]) {
+    assert.ok(content.includes(base + "/" + image + ".png"), "URL social PNG mancante: " + file);
+    assert.ok(!content.includes(base + "/" + image + "?"), "URL social legacy nel payload Next: " + file);
+  }
 }
 
 
@@ -87,4 +99,6 @@ for (const project of caseStudies) {
 for (const name of ["python", "openjdk", "react", "github", "postgresql", "sqlite", "fastapi"]) {
   assert.ok(existsSync(join(out, "icons", "tech", name + ".svg")), `Icona mancante: ${name}`);
 }
+const linkAudit = validateStaticLinks(out);
+console.log(`Link locali verificati: ${linkAudit.references} riferimenti in ${linkAudit.pages} file HTML (${linkAudit.anchors} ancore).`);
 console.log(`Release GitHub Pages verificata: ${pages.length} pagine e ${routes.length} URL indicizzabili.`);
