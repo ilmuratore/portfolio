@@ -15,6 +15,9 @@ for (const file of files) {
   assert.ok(existsSync(join(out, file)), `File Pages mancante: ${file}`);
 }
 assert.ok(existsSync(join(out, "_next")), "Mancano gli asset Next.js.");
+for (const project of caseStudies.filter((item) => item.cover)) {
+  assert.ok(existsSync(join(out, project.cover.slice(1))), `Copertina mancante: ${project.cover}`);
+}
 assert.equal(readFileSync(join(out, ".nojekyll"), "utf8"), "");
 const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 for (const image of ["opengraph-image.png", "twitter-image.png"]) {

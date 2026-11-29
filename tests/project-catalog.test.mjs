@@ -27,6 +27,7 @@ test("sei case study pubblici con fonti, contenuti e slug unici", () => {
     assert.ok(project.description.length > 25);
     assert.ok(project.intro.length > 25);
     assert.equal(project.tags.length, 3);
+    assert.equal(project.cover, `/images/projects/${project.slug}.svg`);
     assert.equal(new URL(project.repositoryUrl).hostname, "github.com");
     if (project.documentationUrl) assert.equal(new URL(project.documentationUrl).hostname, "github.com");
     assert.deepEqual(Object.keys(project.sections), chapterKeys);
@@ -96,5 +97,5 @@ test("due progetti formativi e backend aggiunti con fonti verificabili", () => {
   assert.deepEqual(api.tags, ["Node.js", "Express", "PostgreSQL"]);
   assert.equal(api.preview, "api");
   assert.match(api.sections.solution, /JWT/);
-  assert.equal(api.documentationUrl, null);
+  assert.equal(api.documentationUrl, "https://github.com/ilmuratore/backend-express/blob/main/README.md");
 });

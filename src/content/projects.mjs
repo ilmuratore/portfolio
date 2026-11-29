@@ -9,6 +9,7 @@ export const projects = [
     description: "Simulatore bancario da terminale: logica a oggetti, persistenza PostgreSQL, import/export CSV e analisi con Pandas.",
     intro: "Un'applicazione Python per simulare la gestione di una filiale bancaria. Un modello a oggetti, un controller e un repository PostgreSQL coordinano operazioni, archiviazione e analisi.",
     preview: "dashboard",
+    cover: "/images/projects/banca-python.svg",
     tags: ["Python", "PostgreSQL", "Pandas"],
     featured: true,
     status: "Simulazione didattica",
@@ -33,6 +34,7 @@ export const projects = [
     description: "Backend sperimentale per un assistente Python con memoria persistente e integrazione con un modello linguistico locale.",
     intro: "Un progetto di backend che sperimenta il dialogo fra memoria strutturata e modelli LLM locali. Conserva concetti, correzioni ed esempi tecnici per comporre risposte contestualizzate.",
     preview: "terminal",
+    cover: "/images/projects/python-developer-ai.svg",
     tags: ["Python", "FastAPI", "SQLite"],
     featured: true,
     status: "Progetto sperimentale",
@@ -57,6 +59,7 @@ export const projects = [
     description: "Progetto gestionale dipendenti con Java 21, Spring Boot, persistenza relazionale e gestione di ruoli e account.",
     intro: "Un sistema dimostrativo per la gestione di dipendenti, account e ruoli. Il repository include un backend Spring Boot, persistenza JPA e documentazione delle API.",
     preview: "board",
+    cover: "/images/projects/azienda-java.svg",
     tags: ["Java 21", "Spring Boot", "JPA"],
     featured: true,
     status: "Progetto dimostrativo",
@@ -67,7 +70,7 @@ export const projects = [
       context: "Un gestionale Java per organizzare anagrafiche dei dipendenti, ruoli e account. Il README lo presenta come sistema dimostrativo sviluppato con Spring Boot e un database relazionale.",
       challenge: "Organizzare le operazioni CRUD e la persistenza delle entità, distinguendo le informazioni dei dipendenti dagli account e dalle autorizzazioni applicative.",
       solution: "La documentazione elenca endpoint e funzionalità per dipendenti, ruoli e account; descrive l'uso di Spring Security e JWT. Sono inoltre documentati strumenti per la configurazione iniziale e la generazione di dati di esempio.",
-      architecture: "Il file Maven dichiara Java 21, Spring Boot 3.5, JPA, librerie Spring Security, JWT e OpenAPI. Il README documenta MariaDB per la persistenza e H2 in sviluppo, con Hibernate come livello ORM.",
+      architecture: "Il file Maven dichiara Java 21, Spring Boot 3.5, JPA, Spring Security, JWT e OpenAPI. La configurazione richiede variabili JDBC e imposta il dialetto MariaDB; i dettagli effettivi della connessione dipendono dall'ambiente.",
       results: "Il repository rende consultabili codice e documentazione delle funzionalità previste. Non vengono riportate misure di prestazione o risultati di produzione; la scheda si limita agli elementi descritti dai file pubblici."
     }
   },
@@ -81,6 +84,7 @@ export const projects = [
     description: "RPG 2D top-down sviluppato in C# e Unity come laboratorio pratico per un corso di game development.",
     intro: "Un progetto didattico che collega i principi della programmazione orientata agli oggetti a sistemi di gameplay concreti: movimento, animazioni, combattimento, NPC e progressione.",
     preview: "game",
+    cover: "/images/projects/valdoria.svg",
     tags: ["C#", "Unity", "OOP"],
     featured: true,
     status: "Case study didattico · In evoluzione",
@@ -105,6 +109,7 @@ export const projects = [
     description: "RPG da console in C# con sistemi di combattimento, missioni, inventario e contenuti esterni in JSON.",
     intro: "Un progetto formativo strutturato che esplora la progettazione orientata agli oggetti attraverso un RPG testuale, separando meccaniche di gioco, modello del dominio e cataloghi di contenuto.",
     preview: "rpg",
+    cover: "/images/projects/le-cronache-del-sigillo.svg",
     tags: ["C#", ".NET", "JSON"],
     featured: false,
     status: "Progetto didattico · Codice pubblico",
@@ -115,8 +120,8 @@ export const projects = [
       context: "Le Cronache del Sigillo è un RPG testuale progettato per un percorso didattico C#. Il repository contiene il codice dell'applicazione, modelli orientati agli oggetti, servizi e dati JSON relativi a missioni, nemici, NPC, dialoghi, oggetti e abilità.",
       challenge: "Mantenere le regole di combattimento, il progresso della partita e i contenuti di gioco separati, per poter aggiungere missioni e personaggi modificando i cataloghi senza riscrivere i sistemi principali.",
       solution: "Il progetto organizza la logica in Core, Modelli, Sistemi e Servizi. Sono documentati combattimenti PvE e PvP, inventario, negozio, missioni e punti abilità. Un loader legge i contenuti da file JSON, mentre un validatore controlla riferimenti e identificativi.",
-      architecture: "L'applicazione C# utilizza modelli OOP, cataloghi esterni sotto Dati e servizi di salvataggio. I dati del mondo sono separati da quelli della partita: il progresso del giocatore viene salvato in JSON, con una scrittura temporanea prima della sostituzione del file. Il target del progetto va verificato nel file .csproj per l'ambiente di esecuzione.",
-      results: "Il repository pubblico include codice, cataloghi JSON e comandi di validazione dei contenuti. È un laboratorio di programmazione, non un videogioco commerciale. Il README indica verifiche statiche sui dati ma non una build .NET eseguita nel suo ambiente di preparazione."
+      architecture: "L'applicazione C# utilizza modelli OOP, cataloghi esterni sotto Dati e servizi di salvataggio. I dati del mondo sono separati da quelli della partita: il progresso del giocatore viene salvato in JSON, con una scrittura temporanea prima della sostituzione del file. Il file .csproj dichiara .NET 10 come target di esecuzione.",
+      results: "Il repository pubblico include codice, cataloghi JSON e comandi di validazione dei contenuti. È un laboratorio di programmazione, non un videogioco commerciale. Il repository documenta comandi per compilare, avviare e validare il catalogo; non si attribuiscono risultati di test non eseguiti in questa revisione."
     }
   },
   {
@@ -129,11 +134,12 @@ export const projects = [
     description: "Backend REST Node.js/Express per libri, utenti e prestiti, con PostgreSQL, middleware di autenticazione e importazione CSV.",
     intro: "Un'API backend organizzata per responsabilità, con route, controller, servizi, modelli PostgreSQL e middleware per richieste, autorizzazioni e gestione degli errori.",
     preview: "api",
+    cover: "/images/projects/backend-express.svg",
     tags: ["Node.js", "Express", "PostgreSQL"],
     featured: false,
     status: "Progetto backend · Codice pubblico",
     repositoryUrl: "https://github.com/ilmuratore/backend-express",
-    documentationUrl: null,
+    documentationUrl: "https://github.com/ilmuratore/backend-express/blob/main/README.md",
     architectureNodes: ["Route REST", "Controller e servizi", "Modelli PostgreSQL"],
     sections: {
       context: "Il repository pubblico contiene un backend Node.js ed Express per gestire utenti, catalogo libri e prestiti. Offre endpoint distinti per le risorse del dominio, importazione massiva di libri e persistenza relazionale.",

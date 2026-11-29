@@ -6,7 +6,7 @@ export default function ProjectCard({ project, compact = false }) {
   return (
     <article className={"project-card" + (compact ? " project-card-compact" : "")} aria-labelledby={project.id + "-title"}>
       <Link href={`/projects/${project.slug}`} className="project-card-link" aria-label={`Leggi la scheda di ${project.title}`}>
-        <ProjectSoftwareVisual variant={project.preview} primaryTech={project.tags[0]} />
+        <ProjectSoftwareVisual cover={project.cover} title={project.title} primaryTech={project.tags[0]} />
         <div className="project-card-body">
           <div className="project-kicker">
             <span>{project.index} / {project.category.toUpperCase()}</span>
