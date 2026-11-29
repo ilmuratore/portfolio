@@ -25,7 +25,7 @@ if (exec("git", ["status", "--porcelain"], root)) throw new Error("Working tree 
 const remote = exec("git", ["remote", "get-url", "origin"], root);
 if (!remote) throw new Error("Remote origin assente.");
 const localCommit = exec("git", ["rev-parse", "HEAD"], root);
-const upstreamCommit = exec("git", ["ls-remote", "origin", "refs/heads/main"], root).split(/\\s+/)[0];
+const upstreamCommit = exec("git", ["ls-remote", "origin", "refs/heads/main"], root).split(/\s+/)[0];
 if (!upstreamCommit || localCommit !== upstreamCommit) {
   throw new Error("HEAD non coincide con origin/main: eseguire git fetch/pull e verificare i merge prima del deploy.");
 }
