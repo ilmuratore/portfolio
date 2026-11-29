@@ -28,12 +28,13 @@ test("Next export: immagini senza estensione diventano PNG con URL servibili da 
     writeFileSync(join(out, "index.html"), html);
     writeFileSync(join(out, "index.txt"), flight);
     writeFileSync(join(out, "about", "index.html"), about);
+    writeFileSync(join(out, "about", "index.txt"), flight);
 
     prepareSocialAssets(out);
     assert.ok(existsSync(join(out, "opengraph-image.png")));
     assert.ok(existsSync(join(out, "twitter-image.png")));
     assert.deepEqual(readFileSync(join(out, "opengraph-image.png")), png());
-    for (const file of ["index.html", "about/index.html", "index.txt"]) {
+    for (const file of ["index.html", "about/index.html", "index.txt", "about/index.txt"]) {
       const rendered = readFileSync(join(out, file), "utf8");
       assert.ok(rendered.includes(base + "/opengraph-image.png"));
       assert.ok(rendered.includes(base + "/twitter-image.png"));
