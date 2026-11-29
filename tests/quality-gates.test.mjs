@@ -38,9 +38,12 @@ test("manifest, lockfile e toolchain coerenti", () => {
   assert.equal(lock.version, pkg.version);
   assert.equal(lock.packages[""].version, pkg.version);
   assert.deepEqual(Object.keys(pkg.dependencies).sort(), Object.keys(lock.packages[""].dependencies).sort());
-  assert.equal(pkg.dependencies.next, "16.4.1");
+  assert.equal(pkg.dependencies.next, "16.4.6");
   assert.equal(pkg.dependencies.react, "19.3.1");
   assert.equal(pkg.dependencies.tailwindcss, "4.3.3");
+  assert.equal(pkg.dependencies["eslint-config-next"], "16.4.6");
+  assert.equal(lock.packages["node_modules/@typescript-eslint/typescript-estree"].version, "8.73.0");
+  assert.match(lock.packages["node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"].version, /^11\\./);
   assert.match(source("../postcss.config.js"), /@tailwindcss\/postcss/);
   assert.match(source("../eslint.config.mjs"), /eslint-config-next\/core-web-vitals/);
 });
