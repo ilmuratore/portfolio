@@ -41,9 +41,9 @@ const expectedTitles = new Map([
   ])
 ]);
 const readMeta = (html, attribute, value) => {
-  const tag = (html.match(/<meta\\b[^>]*>/g) ?? [])
+  const tag = (html.match(/<meta\b[^>]*>/g) ?? [])
     .find((item) => item.includes(`${attribute}="${value}"`));
-  return tag?.match(/\\bcontent="([^"]*)"/)?.[1]?.replaceAll("&amp;", "&").replaceAll("&quot;", '"') ?? null;
+  return tag?.match(/\bcontent="([^"]*)"/)?.[1]?.replaceAll("&amp;", "&").replaceAll("&quot;", '"') ?? null;
 };
 for (const path of pages) {
   const html = readFileSync(join(out, path), "utf8");
@@ -53,7 +53,7 @@ for (const path of pages) {
   assert.ok(/twitter:image/i.test(html), "Twitter image mancante: " + path);
   assert.ok(html.includes(base + "/opengraph-image.png"), "URL Open Graph non valido: " + path);
   assert.ok(html.includes(base + "/twitter-image.png"), "URL Twitter non valido: " + path);
-  const route = path === "index.html" ? "/" : "/" + path.replace(/index\\.html$/, "");
+  const route = path === "index.html" ? "/" : "/" + path.replace(/index\.html$/, "");
   assert.equal(readMeta(html, "property", "og:url"), base + route, "Open Graph URL errato: " + path);
   assert.equal(readMeta(html, "property", "og:title"), expectedTitles.get(path), "Open Graph title errato: " + path);
   assert.equal(readMeta(html, "name", "twitter:title"), expectedTitles.get(path), "Twitter title errato: " + path);
