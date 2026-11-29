@@ -7,12 +7,17 @@ import {
 import PrivateProjectCards from "@/app/components/site/PrivateProjectCards";
 import { profile, skillAreas } from "@/content/profile.mjs";
 import { siteConfig } from "@/config/site";
+import { socialMetadata } from "@/config/seo.mjs";
+
+const pageTitle = "Chi sono — " + siteConfig.name;
+const pageDescription = "Simone Iengo, sviluppatore software junior: Java, Spring Boot, Python, docenza e percorso verso l’AI engineering.";
 
 export const metadata = {
-  title: "Chi sono — " + siteConfig.name,
-  description: "Simone Iengo, sviluppatore software junior: Java, Spring Boot, Python, docenza e percorso verso l’AI engineering.",
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: siteConfig.url + "/about/" },
-  robots: siteConfig.published ? { index: true, follow: true } : { index: false, follow: false }
+  robots: siteConfig.published ? { index: true, follow: true } : { index: false, follow: false },
+  ...socialMetadata({ title: pageTitle, description: pageDescription, path: "/about/" })
 };
 
 export default function AboutPage() {

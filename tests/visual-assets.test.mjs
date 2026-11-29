@@ -80,7 +80,10 @@ test("ogni progetto pubblico ha una copertina SVG locale e senza dipendenze este
     assert.match(artwork, /viewBox="0 0 1200 675"/);
     assert.match(artwork, /<title\b/);
     assert.match(artwork, /<desc\b/);
-    assert.doesNotMatch(artwork, /<script\b|<image\b|(?:https?:\/\/)/);
+    assert.match(artwork, /xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+    assert.doesNotMatch(artwork, /<script\b|<image\b|<foreignObject\b|<iframe\b|<!ENTITY\b/i);
+    assert.doesNotMatch(artwork, /\b(?:href|xlink:href|src)\s*=\s*["'](?:https?:\/\/|\/\/|data:)/i);
+    assert.doesNotMatch(artwork, /@import\b|url\(\s*["']?\s*(?:https?:\/\/|\/\/|data:)/i);
   }
   assert.ok(privateProjects.every((project) => !("cover" in project)));
   const component = read("../src/app/components/site/ProjectCover.jsx");
@@ -102,24 +105,4 @@ test("favicon e immagini social non necessitano di CDN o deployment", () => {
   assert.match(twitter, /export const dynamic = "force-static"/);
   assert.doesNotMatch(twitter, /export\s*\{[^}]*\bdynamic\b/);
   assert.doesNotMatch(og, /fetch\(|https:\/\//);
-});
-
-test("copertine dei progetti pubblici locali e senza dipendenze esterne", () => {
-  const paths = new Set();
-  for (const project of projects) {
-    assert.equal(project.cover, "/images/projects/" + project.slug + ".svg");
-    assert.ok(!paths.has(project.cover), "Copertina duplicata");
-    paths.add(project.cover);
-    const svg = read("../public" + project.cover);
-    assert.ok(svg.startsWith("<svg"), "Asset non SVG: " + project.slug);
-    assert.ok(svg.includes('viewBox="0 0 1200 780"'));
-    assert.ok(svg.includes("<title"));
-    assert.ok(svg.trimEnd().endsWith("</svg>"));
-    assert.ok(!svg.includes("<script"));
-    assert.ok(!svg.includes('href="http'), "Dipendenza remota nell'asset");
-  }
-  const visuals = read("../src/app/components/site/SoftwareVisuals.jsx");
-  assert.match(visuals, /NEXT_PUBLIC_BASE_PATH/);
-  assert.match(visuals, /unoptimized/);
-  assert.match(visuals, /ILLUSTRAZIONE CONCETTUALE/);
 });

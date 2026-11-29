@@ -4,7 +4,7 @@ import { featuredProjects } from "../src/content/projects.mjs";
 import { processSteps } from "../src/content/process.mjs";
 import { skillAreas } from "../src/content/profile.mjs";
 
-test("homepage: quattro case study pubblici con anteprime illustrate", () => {
+test("homepage: quattro case study pubblici con copertine editoriali", () => {
   assert.equal(featuredProjects.length, 4);
   assert.equal(new Set(featuredProjects.map((project) => project.id)).size, featuredProjects.length);
   assert.ok(featuredProjects.some((project) => project.slug === "valdoria"));
@@ -13,7 +13,8 @@ test("homepage: quattro case study pubblici con anteprime illustrate", () => {
     assert.ok(project.title.length >= 4);
     assert.ok(project.description.length > 20);
     assert.equal(project.tags.length, 3);
-    assert.ok(["dashboard", "board", "terminal", "game"].includes(project.preview));
+    assert.equal(project.cover, `/projects/${project.slug}-cover.svg`);
+    assert.equal(Object.hasOwn(project, "preview"), false);
   }
 });
 

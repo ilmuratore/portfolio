@@ -4,12 +4,17 @@ import ProjectCatalog from "@/app/components/site/ProjectCatalog";
 import PrivateProjectCards from "@/app/components/site/PrivateProjectCards";
 import { projects } from "@/content/projects.mjs";
 import { siteConfig } from "@/config/site";
+import { socialMetadata } from "@/config/seo.mjs";
+
+const pageTitle = `Progetti — ${siteConfig.name}`;
+const pageDescription = "Sei case study pubblici: Java, Spring, Python, Node.js e C#/Unity. Torven e Il Presidente presentati come progetti personali a codice privato.";
 
 export const metadata = {
-  title: `Progetti — ${siteConfig.name}`,
-  description: "Sei case study pubblici: Java, Spring, Python, Node.js e C#/Unity. Torven e Il Presidente presentati come progetti personali a codice privato.",
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: `${siteConfig.url}/projects/` },
-  robots: siteConfig.published ? { index: true, follow: true } : { index: false, follow: false }
+  robots: siteConfig.published ? { index: true, follow: true } : { index: false, follow: false },
+  ...socialMetadata({ title: pageTitle, description: pageDescription, path: "/projects/" })
 };
 
 export default function ProjectsPage() {

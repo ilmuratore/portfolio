@@ -6,6 +6,7 @@ import SitePageFrame from "@/app/components/site/SitePageFrame";
 import ProjectCover from "@/app/components/site/ProjectCover";
 import { caseStudies, getCaseStudyBySlug, getAdjacentCaseStudies } from "@/content/projects.mjs";
 import { siteConfig } from "@/config/site";
+import { socialMetadata } from "@/config/seo.mjs";
 
 export const dynamicParams = false;
 
@@ -17,11 +18,13 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = getCaseStudyBySlug(slug);
   if (!project) return { title: "Progetto non trovato", robots: { index: false, follow: false } };
+  const title = `${project.title} — ${siteConfig.name}`;
   return {
-    title: `${project.title} — ${siteConfig.name}`,
+    title,
     description: project.description,
     alternates: { canonical: `${siteConfig.url}/projects/${project.slug}/` },
-    robots: siteConfig.published ? { index: true, follow: true } : { index: false, follow: false }
+    robots: siteConfig.published ? { index: true, follow: true } : { index: false, follow: false },
+    ...socialMetadata({ title, description: project.description, path: `/projects/${project.slug}/` })
   };
 }
 
