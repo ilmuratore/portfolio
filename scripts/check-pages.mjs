@@ -27,6 +27,17 @@ for (const image of ["opengraph-image.png", "twitter-image.png"]) {
   assert.equal(buffer.readUInt32BE(16), 1200);
   assert.equal(buffer.readUInt32BE(20), 630);
 }
+for (const image of ["opengraph-image", "twitter-image"]) {
+  assert.ok(!existsSync(join(out, image)), "Asset social senza estensione rimasto nella release: " + image);
+}
+for (const file of ["index.html", "index.txt"]) {
+  assert.ok(existsSync(join(out, file)), "Payload Next mancante: " + file);
+  const content = readFileSync(join(out, file), "utf8");
+  for (const image of ["opengraph-image", "twitter-image"]) {
+    assert.ok(content.includes(base + "/" + image + ".png"), "URL social PNG mancante: " + file);
+    assert.ok(!content.includes(base + "/" + image + "?"), "URL social legacy nel payload Next: " + file);
+  }
+}
 
 
 const pages = files.filter((file) => file.endsWith(".html") && file !== "404.html");
