@@ -12,7 +12,7 @@ const social = [
 function* exportedTextFiles(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
-    if (entry.isDirectory()) yield* htmlFiles(path);
+    if (entry.isDirectory()) yield* exportedTextFiles(path);
     else if (entry.isFile() && /\.(?:html|txt)$/.test(entry.name)) yield path;
   }
 }
