@@ -80,7 +80,10 @@ test("ogni progetto pubblico ha una copertina SVG locale e senza dipendenze este
     assert.match(artwork, /viewBox="0 0 1200 675"/);
     assert.match(artwork, /<title\b/);
     assert.match(artwork, /<desc\b/);
-    assert.doesNotMatch(artwork, /<script\b|<image\b|(?:https?:\/\/)/);
+    assert.match(artwork, /xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+    assert.doesNotMatch(artwork, /<script\b|<image\b|<foreignObject\b|<iframe\b|<!ENTITY\b/i);
+    assert.doesNotMatch(artwork, /\b(?:href|xlink:href|src)\s*=\s*["'](?:https?:\/\/|\/\/|data:)/i);
+    assert.doesNotMatch(artwork, /@import\b|url\(\s*["']?\s*(?:https?:\/\/|\/\/|data:)/i);
   }
   assert.ok(privateProjects.every((project) => !("cover" in project)));
   const component = read("../src/app/components/site/ProjectCover.jsx");
