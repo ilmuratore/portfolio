@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { caseStudies } from "../src/content/projects.mjs";
+import { siteConfig } from "../src/config/site.js";
 
 const base = "https://ilmuratore.github.io/portfolio";
 const out = "out";
@@ -29,6 +30,21 @@ for (const image of ["opengraph-image.png", "twitter-image.png"]) {
 
 
 const pages = files.filter((file) => file.endsWith(".html") && file !== "404.html");
+const expectedTitles = new Map([
+  ["index.html", siteConfig.title],
+  ["about/index.html", "Chi sono — " + siteConfig.name],
+  ["contact/index.html", "Contatti — " + siteConfig.name],
+  ["projects/index.html", "Progetti — " + siteConfig.name],
+  ...caseStudies.map((project) => [
+    `projects/${project.slug}/index.html`,
+    `${project.title} — ${siteConfig.name}`
+  ])
+]);
+const readMeta = (html, attribute, value) => {
+  const tag = (html.match(/<meta\\b[^>]*>/g) ?? [])
+    .find((item) => item.includes(`${attribute}="${value}"`));
+  return tag?.match(/\\bcontent="([^"]*)"/)?.[1]?.replaceAll("&amp;", "&").replaceAll("&quot;", '"') ?? null;
+};
 for (const path of pages) {
   const html = readFileSync(join(out, path), "utf8");
   const robotsTag = html.match(/<meta\b[^>]*name=["']robots["'][^>]*>/i)?.[0] ?? "";
@@ -37,6 +53,10 @@ for (const path of pages) {
   assert.ok(/twitter:image/i.test(html), "Twitter image mancante: " + path);
   assert.ok(html.includes(base + "/opengraph-image.png"), "URL Open Graph non valido: " + path);
   assert.ok(html.includes(base + "/twitter-image.png"), "URL Twitter non valido: " + path);
+  const route = path === "index.html" ? "/" : "/" + path.replace(/index\\.html$/, "");
+  assert.equal(readMeta(html, "property", "og:url"), base + route, "Open Graph URL errato: " + path);
+  assert.equal(readMeta(html, "property", "og:title"), expectedTitles.get(path), "Open Graph title errato: " + path);
+  assert.equal(readMeta(html, "name", "twitter:title"), expectedTitles.get(path), "Twitter title errato: " + path);
   assert.ok(html.includes("/portfolio/_next/"), `Asset con basePath errato: ${path}`);
 }
 

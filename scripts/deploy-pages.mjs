@@ -24,6 +24,11 @@ if (branch !== "main") throw new Error("Pubblicazione consentita solo da main do
 if (exec("git", ["status", "--porcelain"], root)) throw new Error("Working tree non pulito. Salvare o ripristinare le modifiche prima del deploy.");
 const remote = exec("git", ["remote", "get-url", "origin"], root);
 if (!remote) throw new Error("Remote origin assente.");
+const localCommit = exec("git", ["rev-parse", "HEAD"], root);
+const upstreamCommit = exec("git", ["ls-remote", "origin", "refs/heads/main"], root).split(/\\s+/)[0];
+if (!upstreamCommit || localCommit !== upstreamCommit) {
+  throw new Error("HEAD non coincide con origin/main: eseguire git fetch/pull e verificare i merge prima del deploy.");
+}
 
 console.log("Build e controllo release prima del push...");
 exec(process.execPath, [join(root, "scripts", "build-pages.mjs")], root, true);

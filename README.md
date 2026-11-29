@@ -59,7 +59,7 @@ src/
 │   ├── projects/            # Catalogo e case study
 │   ├── globals.css          # Design e responsive
 │   └── layout.js            # Layout e metadata
-├── config/site.js           # URL e configurazione SEO
+├── config/                 # URL, configurazione SEO e metadati social
 └── content/
     ├── projects.mjs         # Progetti e filtri
     ├── profile.mjs          # Profilo e competenze
@@ -104,7 +104,7 @@ npm audit
 | `npm run security:check` | Controllo delle versioni minime delle dipendenze |
 | `npm audit` | Segnalazioni di sicurezza delle dipendenze npm |
 
-Il controllo `npm audit` può segnalare advisory nella toolchain di build: valutarli singolarmente prima di modificare forzatamente le dipendenze.
+Il controllo `npm audit` va rieseguito dopo ogni aggiornamento del lockfile. Next.js e la catena TypeScript ESLint sono stati portati a versioni con correzioni per gli advisory di novembre 2026. La migrazione major di ESLint 9 (EOL) a ESLint 10 resta una valutazione separata, da effettuare con test reali.
 
 ## Pubblicazione
 
@@ -112,7 +112,7 @@ Il portfolio è pubblicato gratuitamente su **GitHub Pages**:
 
 **[ilmuratore.github.io/portfolio](https://ilmuratore.github.io/portfolio/)**
 
-La pubblicazione è manuale e consentita solo dal branch `main` con working tree pulito.
+La pubblicazione è manuale e consentita solo dal branch `main` con working tree pulito e HEAD esattamente allineato al `main` remoto.
 
 ```bash
 git switch main
