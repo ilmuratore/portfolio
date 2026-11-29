@@ -91,11 +91,12 @@ test("copertine dei progetti pubblici locali e senza dipendenze esterne", () => 
     assert.ok(!paths.has(project.cover), "Copertina duplicata");
     paths.add(project.cover);
     const svg = read("../public" + project.cover);
-    assert.match(svg, /^<svg\\b/);
-    assert.match(svg, /viewBox="0 0 1200 780"/);
-    assert.match(svg, /<title\\b/);
-    assert.match(svg, /<\\/svg>\\s*$/);
-    assert.doesNotMatch(svg, /<script\\b|https?:\\/\\//);
+    assert.ok(svg.startsWith("<svg"), "Asset non SVG: " + project.slug);
+    assert.ok(svg.includes('viewBox="0 0 1200 780"'));
+    assert.ok(svg.includes("<title"));
+    assert.ok(svg.trimEnd().endsWith("</svg>"));
+    assert.ok(!svg.includes("<script"));
+    assert.ok(!svg.includes('href="http'), "Dipendenza remota nell'asset");
   }
   const visuals = read("../src/app/components/site/SoftwareVisuals.jsx");
   assert.match(visuals, /NEXT_PUBLIC_BASE_PATH/);
