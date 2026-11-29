@@ -13,7 +13,7 @@ export default function OpenGraphImage() {
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", width:"100%" }}>
         <div style={{ display:"flex", alignItems:"center", gap:18 }}>
           <div style={{ display:"flex", alignItems:"center", justifyContent:"center", width:59, height:59, borderRadius:10, background:"#241D19", color:"#FFF8F0", fontSize:29, fontWeight:800, letterSpacing:-2 }}>SI<span style={{color:"#D78967"}}>.</span></div>
-          <span style={{fontSize:18, fontWeight:650, letterSpacing:0.2, ...sans}}>PORTFOLIO / 2026</span>
+          <span style={{fontSize:18, fontWeight:650, letterSpacing:0.2, ...sans}}>PORTFOLIO / {new Date().getUTCFullYear()}</span>
         </div>
         <span style={{ fontSize:15, color:"#856F60", letterSpacing:3, ...sans }}>DEVELOP · BUILD · REFINE</span>
       </div>
